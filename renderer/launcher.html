@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+    <title>AI Sysadmin Launcher</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="launcher.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Draggable title bar (frameless window) -->
+      <header id="titlebar">
+        <div class="brand">
+          <span class="logo">&gt;_</span>
+          <span class="name">AI Sysadmin Launcher</span>
+        </div>
+        <div class="meta">
+          <span id="backendPill" class="pill" title="Active backend">…</span>
+          <span id="hotkeyPill" class="pill" title="Active global hotkey">…</span>
+          <button id="newBtn" class="icon-btn" title="New conversation (clears history)">New</button>
+          <button id="settingsBtn" class="icon-btn" title="Settings">⚙</button>
+          <button id="hideBtn" class="icon-btn" title="Hide (Esc)">✕</button>
+        </div>
+      </header>
+
+      <!-- Warnings (askpass missing, fallback hotkey, etc.) -->
+      <div id="banner" class="banner hidden"></div>
+
+      <!-- Conversation / output area -->
+      <main id="conversation" aria-live="polite">
+        <div id="empty" class="empty">
+          <div class="empty-glyph">&gt;_</div>
+          <p class="empty-title">Ask the AI sysadmin to do something.</p>
+          <p class="empty-sub">
+            e.g. “Update all packages”, “Why is my disk full?”, “Open port 8080 in the firewall”.
+          </p>
+          <p class="empty-root">Workspace root: <code id="rootPath">/</code></p>
+        </div>
+      </main>
+
+      <!-- Composer -->
+      <footer id="composer">
+        <textarea
+          id="input"
+          rows="1"
+          placeholder="Type a request…  (Enter to send · Shift+Enter for newline · Esc to hide)"
+          autofocus
+        ></textarea>
+        <div class="composer-buttons">
+          <button id="stopBtn" class="danger hidden" title="Stop the running task">Stop</button>
+          <button id="sendBtn" class="primary" title="Send (Enter)">Send</button>
+        </div>
+      </footer>
+    </div>
+
+    <script src="launcher.js"></script>
+  </body>
+</html>

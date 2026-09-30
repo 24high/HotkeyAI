@@ -1,0 +1,32 @@
+node_modules/
+dist/
+*.log
+
+# --- ergaenzt ---
+build/
+out/
+.next/
+.nuxt/
+.cache/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+.idea/
+.vscode/
+
+# --- projektspezifisch ---
+*.exe
+*.deb
+*.rpm
+*.AppImage
+*.dmg

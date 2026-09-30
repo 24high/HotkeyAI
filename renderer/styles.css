@@ -1,0 +1,107 @@
+/* Shared styles for launcher and settings windows. */
+
+:root {
+  --bg: #0f1420;
+  --bg-elev: #171d2b;
+  --bg-input: #10151f;
+  --border: #26304a;
+  --border-strong: #34405f;
+  --text: #e6ecf3;
+  --text-dim: #9aa7bd;
+  --text-faint: #6b7890;
+  --accent: #56b6ff;
+  --accent-dim: #2b6c9e;
+  --user: #7ee0a1;
+  --error: #ff7a7a;
+  --warn: #ffcf6b;
+  --radius: 10px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  transition: background 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+}
+button:hover {
+  background: #1e2637;
+  border-color: var(--accent-dim);
+}
+button:active {
+  transform: translateY(1px);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+button.primary:hover {
+  background: #3a82bd;
+}
+button.danger {
+  border-color: #6b2b2b;
+}
+button.danger:hover {
+  border-color: var(--error);
+}
+
+input,
+textarea,
+select {
+  font-family: var(--font);
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 14px;
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #263149;
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #33415f;
+}

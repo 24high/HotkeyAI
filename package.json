@@ -1,0 +1,100 @@
+{
+  "name": "ai-sysadmin-launcher",
+  "productName": "AI Sysadmin Launcher",
+  "version": "1.0.0",
+  "description": "Hotkey-triggered AI system administration for Linux and Windows, powered by CLI coding agents (Claude Code, Codex, opencode).",
+  "author": "decipher <decipher2k20@gmail.com>",
+  "homepage": "https://github.com/decipher2k20/ai-sysadmin-launcher",
+  "license": "MIT",
+  "main": "main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "electron .",
+    "icons": "node scripts/generate-icons.js",
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux",
+    "dist:win": "electron-builder --win"
+  },
+  "dependencies": {
+    "cross-spawn": "^7.0.6"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.aisysadmin.launcher",
+    "productName": "AI Sysadmin Launcher",
+    "executableName": "ai-sysadmin-launcher",
+    "artifactName": "${name}-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "backends.js",
+      "settings.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "executableName": "ai-sysadmin-launcher",
+      "synopsis": "Hotkey-triggered AI sysadmin launcher",
+      "description": "Press a global hotkey, type a request, and a CLI AI coding agent performs system administration tasks on the local machine."
+    },
+    "deb": {
+      "depends": [
+        "ssh-askpass",
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ],
+      "afterInstall": "build/deb-postinst.sh",
+      "afterRemove": "build/deb-postrm.sh",
+      "fpm": [
+        "--deb-pre-depends",
+        "debconf (>= 0.5) | debconf-2.0",
+        "--before-install",
+        "build/deb-preinst.sh",
+        "--deb-config",
+        "build/deb-config.sh",
+        "--deb-templates",
+        "build/deb-templates"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI Sysadmin Launcher",
+      "runAfterFinish": true,
+      "include": "build/installer.nsh",
+      "license": "build/license.txt",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    }
+  }
+}

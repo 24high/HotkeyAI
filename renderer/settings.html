@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+    <title>Settings — AI Sysadmin Launcher</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div id="app">
+      <h1>Settings</h1>
+
+      <!-- Backend -->
+      <section class="card">
+        <h2>Backend</h2>
+        <p class="hint">Choose which command-line AI coding agent carries out tasks. Each must be installed and authenticated separately.</p>
+        <div id="backendChoices" class="choices"></div>
+        <p id="backendNote" class="note"></p>
+      </section>
+
+      <!-- Hotkey -->
+      <section class="card">
+        <h2>Global hotkey</h2>
+        <p class="hint">Press the button, then press your desired key combination. The launcher toggles when you press it — even when unfocused.</p>
+        <div class="row">
+          <button id="captureBtn" type="button">Click, then press keys…</button>
+          <code id="hotkeyValue" class="value">ScrollLock</code>
+          <button id="hotkeyDefaultBtn" class="link" type="button">Reset to ScrollLock</button>
+        </div>
+        <p id="hotkeyStatus" class="status-msg"></p>
+        <p class="hint small">
+          Some Linux window managers reserve Scroll Lock. If it can’t be registered, the app falls back to
+          <code>Ctrl+Shift+Space</code> and shows the active binding in the launcher.
+        </p>
+      </section>
+
+      <!-- Binary paths -->
+      <section class="card">
+        <h2>Binary paths</h2>
+        <p class="hint">Optional. Leave blank to use the binary found on <code>PATH</code>. Set a full path if a CLI isn’t on <code>PATH</code>.</p>
+        <div id="binaryRows"></div>
+      </section>
+
+      <!-- System prompt -->
+      <section class="card">
+        <h2>System prompt</h2>
+        <p class="hint">Sent with each conversation. Claude Code receives it via <code>--append-system-prompt</code>; Codex and opencode have it prepended to the first message of each conversation.</p>
+        <textarea id="systemPrompt" rows="12" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="promptDefaultBtn" class="link" type="button">Restore default prompt</button>
+        </div>
+      </section>
+
+      <!-- Workspace note -->
+      <section class="card muted">
+        <h2>Workspace root</h2>
+        <p class="hint">
+          For every backend the working directory is the filesystem root
+          (<code id="rootPath">/</code>) so the agent can operate on the whole system.
+          This is fixed by design and set via the child process <code>cwd</code>.
+        </p>
+        <p id="askpassInfo" class="hint small"></p>
+      </section>
+    </div>
+
+    <footer id="footerbar">
+      <span id="saveStatus" class="save-status"></span>
+      <div class="spacer"></div>
+      <button id="closeBtn" type="button">Close</button>
+      <button id="saveBtn" class="primary" type="button">Save</button>
+    </footer>
+
+    <script src="settings.js"></script>
+  </body>
+</html>
